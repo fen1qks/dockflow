@@ -1,0 +1,12 @@
+{
+ "password": "DockFlow",
+ "accounts": [
+  {"email": "forwarder@carrier.example", "role": "forwarder", "label": "Carrier"},
+  {"email": "driver@carrier.example", "role": "driver", "label": "Driver"},
+  {"email": "dispatcher@wrolog.example", "role": "dispatcher", "label": "Dispatcher"},
+  {"email": "security@wrolog.example", "role": "security", "label": "Gate security"},
+  {"email": "team_leader@wrolog.example", "role": "team_leader", "label": "Team leader"},
+  {"email": "manager@wrolog.example", "role": "manager", "label": "Manager"},
+  {"email": "admin@wrolog.example", "role": "admin", "label": "Administrator"}
+ ]
+}

@@ -1,0 +1,156 @@
+[
+ {
+  "requirement": "F01",
+  "test": "Login: correct password, wrong password, lock after 10 attempts",
+  "result": "10 × 401, then 423 (account locked)",
+  "ok": true,
+  "ms": 945
+ },
+ {
+  "requirement": "F01",
+  "test": "Two-factor login (2FA)",
+  "result": "without the code 401, with the code 200",
+  "ok": true,
+  "ms": 106
+ },
+ {
+  "requirement": "F02",
+  "test": "The administrator changes the limit and the buffer, another role is refused",
+  "result": "saved 200, dispatcher 403",
+  "ok": true,
+  "ms": 77
+ },
+ {
+  "requirement": "F03",
+  "test": "Import of historical data from CSV",
+  "result": "400 rows, 389 used (outliers rejected)",
+  "ok": true,
+  "ms": 43
+ },
+ {
+  "requirement": "F04 F11",
+  "test": "Booking a slot with the length from the model",
+  "result": "22 pallets of beverages: 65.82 min → slot 75 min, WRO/2026/11434, R8",
+  "ok": true,
+  "ms": 54
+ },
+ {
+  "requirement": "F04",
+  "test": "Data validation: 0 and 67 pallets, foreign vehicle",
+  "result": "all rejected (400)",
+  "ok": true,
+  "ms": 40
+ },
+ {
+  "requirement": "F05 F07",
+  "test": "Camera: event with an API key, repetition, wrong key",
+  "result": "201, repetition ignored, wrong key 401; status in_yard",
+  "ok": true,
+  "ms": 8
+ },
+ {
+  "requirement": "F06",
+  "test": "Manual entry confirmation and an unknown vehicle",
+  "result": "TXJ 409 → waiting_list; unknown plate → alert",
+  "ok": true,
+  "ms": 99
+ },
+ {
+  "requirement": "F08",
+  "test": "Team tablet: start, downtime, finish",
+  "result": "R3: start → 40 min → finish, downtime saved",
+  "ok": true,
+  "ms": 54
+ },
+ {
+  "requirement": "F09",
+  "test": "Recalculation of the time model",
+  "result": "beverages 2.71 min/pallet from 2433 samples",
+  "ok": true,
+  "ms": 1043
+ },
+ {
+  "requirement": "F10",
+  "test": "Team report: team B above the 1.20 threshold",
+  "result": "only B flagged (1.42); the team leader sees team statistics",
+  "ok": true,
+  "ms": 1131
+ },
+ {
+  "requirement": "F12",
+  "test": "Delay reported in the portal: rebooking",
+  "result": "07:15 → 10:15, R9",
+  "ok": true,
+  "ms": 59
+ },
+ {
+  "requirement": "F13",
+  "test": "Early arrival: automatic dock assignment",
+  "result": "slot 11:00, entry 07:00 → dock from 07:00",
+  "ok": true,
+  "ms": 58
+ },
+ {
+  "requirement": "F14",
+  "test": "Dispatcher: yard view and manual dock change",
+  "result": "12 docks in 18 ms; R1 → R9",
+  "ok": true,
+  "ms": 102
+ },
+ {
+  "requirement": "F15",
+  "test": "A driver sees only their own booking",
+  "result": "own WRO/2026/11109 (dock R3), foreign 404",
+  "ok": true,
+  "ms": 40
+ },
+ {
+  "requirement": "F16",
+  "test": "Penalties are visible to the carrier (own only) and the manager",
+  "result": "carrier 10 own, manager 200 latest",
+  "ok": true,
+  "ms": 85
+ },
+ {
+  "requirement": "F17",
+  "test": "Monthly PDF report and e-mail delivery",
+  "result": "45 kB in 1.1 s, sent to the manager",
+  "ok": true,
+  "ms": 2306
+ },
+ {
+  "requirement": "Security",
+  "test": "Access without a token and with a role without permission",
+  "result": "401 without login, 403 without permission",
+  "ok": true,
+  "ms": 39
+ },
+ {
+  "requirement": "Security",
+  "test": "A carrier cannot see foreign bookings (RLS) or inject SQL",
+  "result": "sees 278 own, foreign booking 404, SQL injection 0 rows",
+  "ok": true,
+  "ms": 54
+ },
+ {
+  "requirement": "Security",
+  "test": "Headers: CSP, nosniff, frames; a changed token is rejected",
+  "result": "headers present, forged token 401",
+  "ok": true,
+  "ms": 35
+ },
+ {
+  "requirement": "Speed",
+  "test": "Free slots, booking, entry and 10 camera events per second",
+  "result": "free slots 3 ms, 1424 events/s",
+  "ok": true,
+  "ms": 72
+ },
+ {
+  "requirement": "Goal",
+  "test": "Model accuracy: trained on July and August, checked on September",
+  "result": "88.1% of 3462 operations within ±15%, 97.0% fit in T × 1.3",
+  "ok": true,
+  "ms": 1413
+ }
+]

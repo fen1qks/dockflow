@@ -1,0 +1,114 @@
+[
+ {
+  "test": "CHECK: slot end before its start",
+  "expected": "rejected",
+  "result": "bookings_check",
+  "ok": true,
+  "ms": 4
+ },
+ {
+  "test": "CHECK: 0 pallets in a cargo line",
+  "expected": "rejected",
+  "result": "cargo_lines_pallet_count_check",
+  "ok": true,
+  "ms": 0
+ },
+ {
+  "test": "EXCLUDE: two overlapping bookings of the same dock",
+  "expected": "rejected (ex_dock_no_overlap)",
+  "result": "ex_dock_no_overlap",
+  "ok": true,
+  "ms": 8
+ },
+ {
+  "test": "UNIQUE: repeated camera event",
+  "expected": "rejected",
+  "result": "camera_events_camera_id_kind_plate_read_event_time_key",
+  "ok": true,
+  "ms": 3
+ },
+ {
+  "test": "Booking: slot length from the model (22 pallets of beverages, PL)",
+  "expected": "75 min, a free dock, number WRO/2026/…",
+  "result": "WRO/2026/11058, dock R1, T = 65.8 min → slot 75 min",
+  "ok": true,
+  "ms": 10
+ },
+ {
+  "test": "Booking: limit of trucks per hour (12)",
+  "expected": "the 13th booking is rejected",
+  "result": "The limit of trucks (12) in this hour has been reached",
+  "ok": true,
+  "ms": 50
+ },
+ {
+  "test": "Early arrival: dock with the smallest sufficient gap",
+  "expected": "R4 (gap 72 min) rejected, R5 (gap 90 min) chosen, the 09:30 slot released",
+  "result": "R4 needs 78.7 min > 72 → rejected; R5 needs 83.0 min ≤ 90 → assigned R5 08:00–09:22; the old slot on R1 released",
+  "ok": true,
+  "ms": 18
+ },
+ {
+  "test": "Unreported delay, all docks occupied",
+  "expected": "waiting list + penalty; dock assigned after another operation ends early",
+  "result": "entry 09:10 → waiting_list, penalty for lateness; at 09:40 R2 is free early → assigned R2",
+  "ok": true,
+  "ms": 18
+ },
+ {
+  "test": "Delay report: rebooking",
+  "expected": "new slot from the reported time, no penalty at entry",
+  "result": "slot 10:00 → 13:15, entry 13:12 without a penalty",
+  "ok": true,
+  "ms": 7
+ },
+ {
+  "test": "No-show: no entry 30 min after the slot",
+  "expected": "status no_show + penalty",
+  "result": "status no_show, penalty no_show",
+  "ok": true,
+  "ms": 4
+ },
+ {
+  "test": "Triggers: status history and audit log",
+  "expected": "an entry for every status change",
+  "result": "–→planned, planned→at_gate, at_gate→at_dock; audit log: 3 entries",
+  "ok": true,
+  "ms": 5
+ },
+ {
+  "test": "RLS: a forwarder sees only the bookings of their company",
+  "expected": "0 foreign rows",
+  "result": "11057 bookings in the database, the forwarder sees 281 (own), foreign: 0",
+  "ok": true,
+  "ms": 3
+ },
+ {
+  "test": "Permissions: booking on behalf of another carrier",
+  "expected": "rejected",
+  "result": "No access to the data of another carrier",
+  "ok": true,
+  "ms": 0
+ },
+ {
+  "test": "Permissions: a camera cannot read bookings",
+  "expected": "rejected",
+  "result": "permission denied for table bookings",
+  "ok": true,
+  "ms": 0
+ },
+ {
+  "test": "Permissions: security cannot change bookings",
+  "expected": "rejected",
+  "result": "permission denied for table bookings",
+  "ok": true,
+  "ms": 0
+ },
+ {
+  "test": "Performance: booking a slot with ~11 thousand bookings",
+  "expected": "below 1 s",
+  "result": "4 ms",
+  "ok": true,
+  "ms": 4
+ }
+]

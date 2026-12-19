@@ -1,0 +1,150 @@
+[
+ {
+  "level": 0.8,
+  "extra_forklift": false,
+  "trucks_per_day": 112,
+  "without_slot": 1,
+  "statuses": {
+   "exit": 1308,
+   "no_show": 33,
+   "planned": 1,
+   "in_yard": 1
+  },
+  "reported_delays": 116,
+  "current_state": {
+   "vehicles": 1311,
+   "waiting": 25,
+   "waiting_median": 17,
+   "waiting_p90": 59,
+   "stay": 116,
+   "over_60": 10,
+   "punctual_waiting": 14,
+   "punctual_within_15": 70,
+   "after_22": 23,
+   "peak_6_9": 29
+  },
+  "dockflow": {
+   "vehicles": 1308,
+   "waiting": 30,
+   "waiting_median": 15,
+   "waiting_p90": 71,
+   "stay": 123,
+   "over_60": 14,
+   "punctual_waiting": 7,
+   "punctual_within_15": 88,
+   "after_22": 32,
+   "peak_6_9": 27
+  }
+ },
+ {
+  "level": 0.8,
+  "extra_forklift": true,
+  "trucks_per_day": 112,
+  "without_slot": 1,
+  "statuses": {
+   "exit": 1308,
+   "no_show": 33,
+   "planned": 1,
+   "in_yard": 1
+  },
+  "reported_delays": 116,
+  "current_state": {
+   "vehicles": 1311,
+   "waiting": 24,
+   "waiting_median": 15,
+   "waiting_p90": 57,
+   "stay": 113,
+   "over_60": 8,
+   "punctual_waiting": 13,
+   "punctual_within_15": 71,
+   "after_22": 19,
+   "peak_6_9": 29
+  },
+  "dockflow": {
+   "vehicles": 1308,
+   "waiting": 25,
+   "waiting_median": 10,
+   "waiting_p90": 62,
+   "stay": 115,
+   "over_60": 10,
+   "punctual_waiting": 4,
+   "punctual_within_15": 92,
+   "after_22": 20,
+   "peak_6_9": 27
+  }
+ },
+ {
+  "level": 0.9,
+  "extra_forklift": false,
+  "trucks_per_day": 126,
+  "without_slot": 42,
+  "statuses": {
+   "exit": 1424,
+   "no_show": 38,
+   "planned": 7,
+   "in_progress": 1
+  },
+  "reported_delays": 80,
+  "current_state": {
+   "vehicles": 1473,
+   "waiting": 36,
+   "waiting_median": 26,
+   "waiting_p90": 84,
+   "stay": 127,
+   "over_60": 22,
+   "punctual_waiting": 22,
+   "punctual_within_15": 57,
+   "after_22": 39,
+   "peak_6_9": 27
+  },
+  "dockflow": {
+   "vehicles": 1424,
+   "waiting": 46,
+   "waiting_median": 21,
+   "waiting_p90": 99,
+   "stay": 137,
+   "over_60": 20,
+   "punctual_waiting": 10,
+   "punctual_within_15": 83,
+   "after_22": 86,
+   "peak_6_9": 25
+  }
+ },
+ {
+  "level": 0.9,
+  "extra_forklift": true,
+  "trucks_per_day": 126,
+  "without_slot": 42,
+  "statuses": {
+   "exit": 1424,
+   "no_show": 38,
+   "planned": 7,
+   "in_progress": 1
+  },
+  "reported_delays": 83,
+  "current_state": {
+   "vehicles": 1473,
+   "waiting": 32,
+   "waiting_median": 25,
+   "waiting_p90": 74,
+   "stay": 121,
+   "over_60": 16,
+   "punctual_waiting": 19,
+   "punctual_within_15": 60,
+   "after_22": 18,
+   "peak_6_9": 27
+  },
+  "dockflow": {
+   "vehicles": 1423,
+   "waiting": 40,
+   "waiting_median": 19,
+   "waiting_p90": 88,
+   "stay": 128,
+   "over_60": 17,
+   "punctual_waiting": 7,
+   "punctual_within_15": 87,
+   "after_22": 57,
+   "peak_6_9": 25
+  }
+ }
+]

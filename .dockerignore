@@ -1,0 +1,10 @@
+.git
+.venv
+.pgdata
+.secret_key
+mail
+**/node_modules
+**/__pycache__
+frontend/dist
+docs
+figures

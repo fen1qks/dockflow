@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .DS_Store
 .idea/
+.venv/
+node_modules/
+.secret_key
+mail/
